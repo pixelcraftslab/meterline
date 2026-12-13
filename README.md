@@ -6,7 +6,7 @@ Live app: https://meterline-fiber.netlify.app · App: https://meterline-fiber.ne
 
 Meterline lets a client pay a tutor, mentor or consultant while a call is running. A Fiber node runs in the client's browser. The client opens one payment channel (their "tab"), and during the session Meterline sends a small keysend payment every 15 seconds for the time just used. When the client ends the session, or the budget cap is hit, payments stop. The client has paid for exactly the minutes used, and the expert was paid as the call went on.
 
-![Session](media/session.png)
+![Live Testnet session](media/live-session.png)
 
 ## The problem
 
@@ -33,7 +33,7 @@ Keysend is routed over the Fiber network, so the expert only needs a reachable F
 
 ## What's live, what's simulated
 
-- **Live (real Fiber Testnet):** the browser WASM node, local key generation, the WSS peer connection to the Testnet router, the funding address and balance, channel opening, and keysend payments. Starting the node and connecting have been checked on the deployed site; see `media/live-node.png`.
+- **Live (real Fiber Testnet):** the browser WASM node, local key generation, the WSS peer connection to the Testnet router, the funding address and balance, channel opening, and keysend payments. This was tested end to end on the deployed site on 13 Dec 2026: faucet funding (10,000 testnet CKB), a 500 CKB channel opened with the Testnet router (about 55 s to CHANNEL_READY), then three metered keysend payments of 0.5 CKB each, all `Success`, at 1.1–2.1 s latency. See `media/live-session.png` and the demo video.
 - **Demo mode (`/session/?demo=1`):** the same UI and meter logic with simulated node, channel and payment results, so judges can see a full session without testnet CKB. It is clearly labelled in the app. Demo payment hashes are random.
 - **Not built yet:** an expert-side dashboard and node, session booking and scheduling, and stablecoin (RGB++/UDT) pricing.
 
@@ -65,5 +65,7 @@ The browser node needs cross-origin isolation (`SharedArrayBuffer`). `public/_he
 ## Credits and reuse
 
 The Fiber node wrapper files in `lib/` (`fiber.ts`, `fiber-testnet-runtime.ts`, `browser-node-session.ts`, `channel.ts`, `payment.ts`, `balance.ts`, `amounts.ts`, `multi-hop-progress.ts`, `fiber-payment-balance.ts`) come from the official Fiber interactive tutorial example (`nervosnetwork/fiber-docs`, `examples/tutorials/open-channel-payment`). The product, UI, metering logic, budget cap, receipts and demo mode are new work for this hackathon.
+
+The tutorial-derived files in `lib/` belong to their original authors and are included as the tutorial intends (copy or download a runnable project). The MIT license covers Pixelcraft's own code.
 
 Built by Pixelcraft · MIT License

@@ -32,14 +32,14 @@ The CKBoost campaign has two quests: a project-details quest (open now) and a fi
 | Project summary | Meterline: per-minute payments for expert sessions over Fiber Network. A browser Fiber node opens one channel, then streams keysend micropayments every 15 s while the call runs. Stop any time or hit the budget cap; the client pays for exactly the minutes used and the expert is paid in real time. |
 | Hosted product interface | https://meterline-fiber.netlify.app (app: https://meterline-fiber.netlify.app/session/ · demo mode: https://meterline-fiber.netlify.app/session/?demo=1) |
 | Code (judges' access) | https://github.com/pixelcraftslab/meterline (public, MIT) |
-| Video demonstration | Upload `media/meterline-demo.mp4` (86 s) to YouTube (unlisted) or attach it, then paste the link here. The video shows the landing page, a live Fiber Testnet WASM node starting and connecting to the router, and a full metered session in demo mode. |
+| Video demonstration | Upload `media/meterline-demo.mp4` (2 min 17 s) to YouTube (unlisted) or attach it, then paste the link here. The video shows the landing page, then a **live Fiber Testnet** run: the browser node starts, the 10,000 CKB faucet balance arrives, a 500 CKB channel opens (sped up 8x), and three real 0.5 CKB keysend payments succeed. It ends with the labelled demo mode. |
 | Technical breakdown | See the README sections "How Fiber is used" and "What's live, what's simulated". Stack: Next.js 16 static export on Netlify with COOP/COEP headers for the WASM node; @nervosnetwork/fiber-js 0.10.1; @fiber-pay/sdk 0.3.1; CKB testnet RPC for balance. |
-| Fully working vs mocked | Live on Testnet: browser node, keys, WSS peer connection, funding address and balance, channel open, keysend payments. Demo mode simulates the node, channel and payments (clearly labelled) for judges without testnet CKB. Not built: expert dashboard, booking, stablecoin pricing. |
+| Fully working vs mocked | Live on Testnet, tested end to end on 13 Dec 2026: browser node, keys, WSS peer connection, faucet-funded balance, 500 CKB channel opened with the Testnet router, three metered keysend payments (0.5 CKB each, Success, 1–2 s latency). Demo mode simulates the node, channel and payments (clearly labelled) for judges without testnet CKB. Not built: expert dashboard, booking, stablecoin pricing. |
 | Future roadmap and go-to-market | Expert dashboard with a hosted LSP; stablecoin (RGB++/UDT) pricing; embeddable widget and video-call integration; Telegram bot; mainnet. GTM through tutor and mentor communities with a 1–2% routing fee. |
 | Reused code disclosure | The Fiber wrapper files in lib/ come from the official fiber-docs open-channel-payment tutorial example. The product, UI, metering, budget cap, receipts and demo mode are new. |
 | AI allowance claim | Optional. Up to $20 can be claimed for AI tooling. Leave blank unless you have a receipt. |
 
 ## Before submitting
 
-- [ ] Optional but strong: fund the browser node from https://faucet.nervos.org (needs a human), open a tab, run about 1 minute of a live session, and add the funding-tx explorer link and a few real payment hashes to the submission.
+- [x] A live Testnet session was already run (see media/live-session.png and the video).
 - [ ] Upload the video and paste its link.
